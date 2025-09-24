@@ -1,8 +1,10 @@
+import 'package:bank_app_ui/screens/transfer_screen.dart';
 import 'package:bank_app_ui/widgets/account_balance_card.dart';
 import 'package:bank_app_ui/widgets/quick_action_tile.dart';
 import 'package:bank_app_ui/widgets/recent_transaction_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/route_manager.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -33,10 +35,20 @@ class HomeScreen extends StatelessWidget {
       },
     ];
     final List quickActionsData = [
-      {'icon': 'assets/send_icon.svg', 'title': 'Send'},
-      {'icon': 'assets/receive_icon.svg', 'title': 'Receive'},
-      {'icon': 'assets/lock_icon.svg', 'title': 'Lock card'},
-      {'icon': 'assets/settings_icon.svg', 'title': 'Settings'},
+      {
+        'icon': 'assets/send_icon.svg',
+        'title': 'Send',
+        'onTap': () {
+          Get.to(
+            () => TransferScreen(),
+            transition: Transition.fadeIn,
+            duration: Duration(milliseconds: 400),
+          );
+        },
+      },
+      {'icon': 'assets/receive_icon.svg', 'title': 'Receive', 'onTap': () {}},
+      {'icon': 'assets/lock_icon.svg', 'title': 'Lock card', 'onTap': () {}},
+      {'icon': 'assets/settings_icon.svg', 'title': 'Settings', 'onTap': () {}},
     ];
 
     return SafeArea(
@@ -97,6 +109,7 @@ class HomeScreen extends StatelessWidget {
                       index++
                     )
                       QuickActionTile(
+                        onTap: quickActionsData[index]['onTap'],
                         actionTitle: quickActionsData[index]['title'],
                         child: SvgPicture.asset(
                           quickActionsData[index]['icon'],

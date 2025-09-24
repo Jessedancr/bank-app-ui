@@ -9,7 +9,7 @@ class TouchableOpacity extends StatefulWidget {
     super.key,
     required this.onTap,
     required this.child,
-    this.activeOpacity = 0.5,
+    this.activeOpacity = 0.2,
   });
 
   @override
